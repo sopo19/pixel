@@ -40,36 +40,160 @@
     }, 2400);
   }
 
-  // Progress tracking across the 4 parts
-  const completedSteps = new Set();
+  // 4-Level Tour State & Navigation
+  let currentLevel = 1;
+  let unlockedLevel = 1;
+  const completedLevels = new Set();
+  const LEVEL_EMOJIS = { 1: '🔍', 2: '🎨', 3: '🖌️', 4: '🏆' };
+
+  const navPills = Array.from(document.querySelectorAll('.nav-pill[data-level]'));
+  const levelNodes = Array.from(document.querySelectorAll('.level-node[data-level]'));
+  const levelStages = Array.from(document.querySelectorAll('.level-stage[data-level-section]'));
+  const startAdventureBtn = document.getElementById('startAdventureBtn');
+  const toLevel2Btn = document.getElementById('toLevel2Btn');
+  const toLevel3Btn = document.getElementById('toLevel3Btn');
+  const toLevel4Btn = document.getElementById('toLevel4Btn');
+  const level1MissionPill = document.getElementById('level1MissionPill');
+  const level2MissionPill = document.getElementById('level2MissionPill');
+  const level3MissionPill = document.getElementById('level3MissionPill');
+  const levelMapEl = document.getElementById('levelMap');
+
+  function syncLevelUI() {
+    levelStages.forEach((sec) => {
+      const lvl = Number(sec.dataset.levelSection);
+      const active = lvl === currentLevel;
+      sec.hidden = !active;
+      sec.classList.toggle('active-level', active);
+    });
+
+    navPills.forEach((pill) => {
+      const lvl = Number(pill.dataset.level);
+      const isUnlocked = lvl <= unlockedLevel;
+      const isDone = completedLevels.has(lvl);
+      pill.classList.toggle('active', lvl === currentLevel);
+      pill.classList.toggle('completed', isDone);
+      pill.classList.toggle('locked', !isUnlocked);
+      pill.setAttribute('aria-disabled', String(!isUnlocked));
+      const badge = document.getElementById(`navBadge${lvl}`);
+      if (badge) {
+        badge.textContent = !isUnlocked ? '🔒' : isDone ? '✓' : String(lvl);
+      }
+    });
+
+    levelNodes.forEach((node) => {
+      const lvl = Number(node.dataset.level);
+      const isUnlocked = lvl <= unlockedLevel;
+      const isDone = completedLevels.has(lvl);
+      node.classList.toggle('active', lvl === currentLevel);
+      node.classList.toggle('completed', isDone);
+      node.classList.toggle('locked', !isUnlocked);
+      node.setAttribute('aria-disabled', String(!isUnlocked));
+      const icon = document.getElementById(`mapIcon${lvl}`);
+      if (icon) {
+        icon.textContent = !isUnlocked ? '🔒' : isDone ? '✅' : LEVEL_EMOJIS[lvl];
+      }
+    });
+
+    for (let i = 1; i <= 3; i++) {
+      const conn = document.getElementById(`conn${i}`);
+      if (conn) conn.classList.toggle('unlocked', unlockedLevel >= i + 1);
+    }
+
+    document.querySelectorAll('#heroProgressDots .dot').forEach((dot) => {
+      const step = Number(dot.dataset.step);
+      dot.classList.toggle('done', completedLevels.has(step));
+      dot.classList.toggle('current', step === currentLevel && !completedLevels.has(step));
+    });
+
+    if (startAdventureBtn) {
+      startAdventureBtn.textContent =
+        currentLevel === 1 && unlockedLevel === 1
+          ? '🚀 დავიწყოთ ტური 1'
+          : `🚀 გააგრძელე ტური ${currentLevel}`;
+    }
+  }
+
+  function goToLevel(lvl, scroll = true) {
+    if (lvl > unlockedLevel) {
+      window.PixelAudio.hint();
+      showToast(`🔒 ჯერ დაასრულე ტური ${unlockedLevel}!`);
+      return;
+    }
+    currentLevel = lvl;
+    syncLevelUI();
+    if (scroll) {
+      const targetEl = document.getElementById(`part-${lvl}`) || levelMapEl;
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   function markStepDone(stepNumber) {
-    if (completedSteps.has(stepNumber)) return;
-    completedSteps.add(stepNumber);
-    const dot = document.querySelector(`#heroProgressDots .dot[data-step="${stepNumber}"]`);
-    if (dot) dot.classList.add('done');
+    const firstTime = !completedLevels.has(stepNumber);
+    completedLevels.add(stepNumber);
+    if (stepNumber < 4 && unlockedLevel < stepNumber + 1) {
+      unlockedLevel = stepNumber + 1;
+    }
+
+    if (stepNumber === 1) {
+      toLevel2Btn.disabled = false;
+      level1MissionPill.classList.add('done');
+      level1MissionPill.textContent = '🎉 ტური 1 დასრულდა! მე-2 ტური გახსნილია!';
+    } else if (stepNumber === 2) {
+      toLevel3Btn.disabled = false;
+      level2MissionPill.classList.add('done');
+      level2MissionPill.textContent = '🎉 ტური 2 დასრულდა! მე-3 ტური გახსნილია!';
+    } else if (stepNumber === 3) {
+      toLevel4Btn.disabled = false;
+      level3MissionPill.classList.add('done');
+      level3MissionPill.textContent = '🎉 ტური 3 დასრულდა! ფინალური ტური გახსნილია!';
+    }
+
+    syncLevelUI();
+
+    if (firstTime && stepNumber < 4) {
+      window.PixelAudio.success();
+      showToast(`🔓 ყოჩაღ! გაიხსნა ტური ${stepNumber + 1}!`);
+    }
   }
 
-  // Active nav highlight on scroll
-  const navLinks = Array.from(document.querySelectorAll('.nav-pill'));
-  const sections = navLinks
-    .map((link) => document.getElementById(link.dataset.section))
-    .filter(Boolean);
+  [...navPills, ...levelNodes].forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lvl = Number(btn.dataset.level);
+      if (lvl <= unlockedLevel) {
+        window.PixelAudio.click();
+      }
+      goToLevel(lvl, true);
+    });
+  });
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            navLinks.forEach((l) =>
-              l.classList.toggle('active', l.dataset.section === entry.target.id)
-            );
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    sections.forEach((sec) => observer.observe(sec));
+  if (startAdventureBtn) {
+    startAdventureBtn.addEventListener('click', () => {
+      window.PixelAudio.click();
+      goToLevel(currentLevel, true);
+    });
   }
+
+  toLevel2Btn.addEventListener('click', () => {
+    window.PixelAudio.click();
+    goToLevel(2, true);
+  });
+  toLevel3Btn.addEventListener('click', () => {
+    window.PixelAudio.click();
+    goToLevel(3, true);
+  });
+  toLevel4Btn.addEventListener('click', () => {
+    window.PixelAudio.click();
+    goToLevel(4, true);
+  });
+
+  document.querySelectorAll('.prev-level-btn[data-goto-level]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.PixelAudio.click();
+      goToLevel(Number(btn.dataset.gotoLevel), true);
+    });
+  });
+
+  syncLevelUI();
 
   // Hero decorative 8x8 pixel mosaic
   (function initHeroMosaic() {
@@ -448,6 +572,10 @@
 
     if (countInteraction) {
       rgbExperimentsCount++;
+      const countSpan = document.getElementById('rgbMissionCount');
+      if (countSpan && rgbExperimentsCount <= 3) {
+        countSpan.textContent = rgbExperimentsCount;
+      }
       if (rgbExperimentsCount >= 3) {
         markStepDone(2);
       }
@@ -575,7 +703,11 @@
   function updatePaintedCount() {
     const count = cellColors.filter((c) => c !== '').length;
     paintedCountEl.textContent = count;
-    if (userPaintSteps >= 3) {
+    const paintSpan = document.getElementById('paintMissionCount');
+    if (paintSpan) {
+      paintSpan.textContent = Math.min(5, userPaintSteps);
+    }
+    if (userPaintSteps >= 5) {
       markStepDone(3);
     }
   }
@@ -797,9 +929,9 @@
     isErasing = false;
     renderPalette();
     updateToolUI();
-    window.PixelAudio.success();
-    showToast('🎨 შენი RGB ფერი დაემატა სახატავ პალიტრას!');
-    document.getElementById('part-3').scrollIntoView({ behavior: 'smooth' });
+    markStepDone(2);
+    goToLevel(3, true);
+    showToast('🎨 შენი RGB ფერი დაემატა მე-3 ტურის პალიტრას!');
   });
 
   // Download 12x12 drawing as crisp PNG
@@ -1031,6 +1163,9 @@
     }
   });
 
+  const backToArtistBtn = document.getElementById('backToArtistBtn');
+  const restartTourBtn = document.getElementById('restartTourBtn');
+
   restartQuizBtn.addEventListener('click', () => {
     currentQIndex = 0;
     score = 0;
@@ -1038,6 +1173,55 @@
     quizQuestionView.hidden = false;
     window.PixelAudio.click();
     renderQuestion();
+  });
+
+  backToArtistBtn.addEventListener('click', () => {
+    window.PixelAudio.click();
+    goToLevel(3, true);
+  });
+
+  restartTourBtn.addEventListener('click', () => {
+    completedLevels.clear();
+    unlockedLevel = 1;
+    currentLevel = 1;
+
+    // Reset Level 1
+    zoomIndex = 0;
+    focusX = 8;
+    focusY = 8;
+    renderZoomCanvas();
+    zoomDiscoveryBox.classList.remove('completed');
+    zoomDiscoveryStatus.innerHTML =
+      '🎯 <strong>მისია:</strong> გაადიდე სურათი <strong>8×</strong>-მდე მე-2 ტურის გასახსნელად!';
+    toLevel2Btn.disabled = true;
+    level1MissionPill.classList.remove('done');
+    level1MissionPill.textContent = '🔒 მისია: გაადიდე სურათი 8×-მდე';
+
+    // Reset Level 2
+    rgbExperimentsCount = 0;
+    toLevel3Btn.disabled = true;
+    level2MissionPill.classList.remove('done');
+    level2MissionPill.innerHTML =
+      '🎯 მისია: შეურიე ფერები (<span id="rgbMissionCount">0</span> / 3 ექსპერიმენტი)';
+
+    // Reset Level 3
+    userPaintSteps = 0;
+    toLevel4Btn.disabled = true;
+    level3MissionPill.classList.remove('done');
+    level3MissionPill.innerHTML =
+      '🎯 მისია: გააფერადე მინიმუმ 5 უჯრა (<span id="paintMissionCount">0</span> / 5)';
+    loadTemplate('heart');
+
+    // Reset Level 4
+    currentQIndex = 0;
+    score = 0;
+    quizResultView.hidden = true;
+    quizQuestionView.hidden = false;
+    renderQuestion();
+
+    window.PixelAudio.click();
+    goToLevel(1, true);
+    showToast('🚀 ახალი მოგზაურობა დაიწყო! წარმატებები ტურ 1-ში!');
   });
 
   renderQuestion();

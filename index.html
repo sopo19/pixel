@@ -33,23 +33,23 @@
         <span class="brand-text">მოგზაურობა პიქსელების სამყაროში</span>
       </a>
 
-      <nav class="main-nav" aria-label="სასწავლო ნაწილები">
-        <a href="#part-1" class="nav-pill" data-section="part-1">
-          <span class="pill-num">1</span>
-          <span>რა არის პიქსელი?</span>
-        </a>
-        <a href="#part-2" class="nav-pill" data-section="part-2">
-          <span class="pill-num">2</span>
-          <span>RGB ექსპერიმენტი</span>
-        </a>
-        <a href="#part-3" class="nav-pill" data-section="part-3">
-          <span class="pill-num">3</span>
-          <span>პიქსელური მხატვარი</span>
-        </a>
-        <a href="#part-4" class="nav-pill" data-section="part-4">
-          <span class="pill-num">4</span>
-          <span>ცოდნის შემოწმება</span>
-        </a>
+      <nav class="main-nav" aria-label="თამაშის ტურები">
+        <button type="button" class="nav-pill active" data-level="1">
+          <span class="pill-num" id="navBadge1">1</span>
+          <span>ტური 1: პიქსელი</span>
+        </button>
+        <button type="button" class="nav-pill locked" data-level="2" aria-disabled="true">
+          <span class="pill-num" id="navBadge2">🔒</span>
+          <span>ტური 2: RGB</span>
+        </button>
+        <button type="button" class="nav-pill locked" data-level="3" aria-disabled="true">
+          <span class="pill-num" id="navBadge3">🔒</span>
+          <span>ტური 3: ხატვა</span>
+        </button>
+        <button type="button" class="nav-pill locked" data-level="4" aria-disabled="true">
+          <span class="pill-num" id="navBadge4">🔒</span>
+          <span>ტური 4: ფინალი</span>
+        </button>
       </nav>
 
       <button type="button" id="soundToggle" class="sound-btn" aria-pressed="true" title="ხმის ჩართვა ან გამორთვა">
@@ -60,28 +60,28 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Compact Hero + Level Map -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="grade-badge">✨ მე-4 კლასი • ინტერაქტიული გაკვეთილი</div>
+          <div class="grade-badge">🎮 მე-4 კლასი • 4-ტურიანი თამაში</div>
           <h1 class="hero-title">
             მოგზაურობა <span class="gradient-text">პიქსელების</span> სამყაროში
           </h1>
           <p class="hero-subtitle">
-            გაინტერესებს, როგორ ხატავს კომპიუტერი ფერად სურათებს? ითამაშე, ჩაატარე ფერების ექსპერიმენტები, დახატე შენი ნამუშევარი და გახდი <strong>„პიქსელების ოსტატი“</strong>!
+            გაიარე 4 საინტერესო ტური, შეასრულე მისიები, ჩაატარე ფერების ექსპერიმენტები და მოიპოვე წოდება <strong>„პიქსელების ოსტატი“</strong>!
           </p>
           <div class="hero-actions">
-            <a href="#part-1" class="btn btn-primary btn-lg" id="startAdventureBtn">
-              🚀 დავიწყოთ მოგზაურობა
-            </a>
+            <button type="button" class="btn btn-primary btn-lg" id="startAdventureBtn">
+              🚀 დავიწყოთ ტური 1
+            </button>
             <div class="progress-mini" aria-live="polite">
-              <span class="progress-mini-label">შენი პროგრესი:</span>
+              <span class="progress-mini-label">გავლილი ტურები:</span>
               <span class="progress-mini-dots" id="heroProgressDots">
-                <span class="dot" data-step="1" title="ნაწილი 1">1</span>
-                <span class="dot" data-step="2" title="ნაწილი 2">2</span>
-                <span class="dot" data-step="3" title="ნაწილი 3">3</span>
-                <span class="dot" data-step="4" title="ნაწილი 4">4</span>
+                <span class="dot current" data-step="1" title="ტური 1">1</span>
+                <span class="dot" data-step="2" title="ტური 2">2</span>
+                <span class="dot" data-step="3" title="ტური 3">3</span>
+                <span class="dot" data-step="4" title="ტური 4">4</span>
               </span>
             </div>
           </div>
@@ -99,16 +99,53 @@
           </div>
         </div>
       </div>
+
+      <!-- Visual 4-Level Map -->
+      <div class="container">
+        <div class="level-map" id="levelMap" aria-label="დონეების რუკა">
+          <button type="button" class="level-node active" data-level="1">
+            <span class="node-icon" id="mapIcon1">🔍</span>
+            <span class="node-meta">
+              <span class="node-tag">დონე 1</span>
+              <strong class="node-title">რა არის პიქსელი?</strong>
+            </span>
+          </button>
+          <div class="level-connector" id="conn1"></div>
+          <button type="button" class="level-node locked" data-level="2" aria-disabled="true">
+            <span class="node-icon" id="mapIcon2">🔒</span>
+            <span class="node-meta">
+              <span class="node-tag">დონე 2</span>
+              <strong class="node-title">RGB ექსპერიმენტი</strong>
+            </span>
+          </button>
+          <div class="level-connector" id="conn2"></div>
+          <button type="button" class="level-node locked" data-level="3" aria-disabled="true">
+            <span class="node-icon" id="mapIcon3">🔒</span>
+            <span class="node-meta">
+              <span class="node-tag">დონე 3</span>
+              <strong class="node-title">პიქსელური მხატვარი</strong>
+            </span>
+          </button>
+          <div class="level-connector" id="conn3"></div>
+          <button type="button" class="level-node locked" data-level="4" aria-disabled="true">
+            <span class="node-icon" id="mapIcon4">🔒</span>
+            <span class="node-meta">
+              <span class="node-tag">დონე 4</span>
+              <strong class="node-title">ცოდნის შემოწმება</strong>
+            </span>
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- PART 1: What is a Pixel? -->
-    <section id="part-1" class="lesson-section">
+    <!-- LEVEL 1: What is a Pixel? -->
+    <section id="part-1" class="lesson-section level-stage active-level" data-level-section="1">
       <div class="container">
         <div class="section-header">
-          <span class="part-badge badge-blue">ნაწილი 1</span>
+          <span class="part-badge badge-blue">ტური 1 • დონე 1</span>
           <h2 class="section-title">რა არის პიქსელი? 🔍</h2>
           <p class="section-lead">
-            დააჭირე სურათს რამდენჯერმე, გაადიდე იგი და აღმოაჩინე პატარა ფერადი კვადრატები!
+            დააჭირე სურათს რამდენჯერმე, გაადიდე იგი <strong>8×</strong>-მდე და აღმოაჩინე პატარა ფერადი კვადრატები!
           </p>
         </div>
 
@@ -147,7 +184,7 @@
             </div>
           </div>
 
-          <!-- Explanation Card -->
+          <!-- Explanation & Mission Card -->
           <div class="part1-info-col">
             <div class="card definition-card">
               <div class="def-icon">💡</div>
@@ -173,22 +210,30 @@
 
             <div class="card mini-challenge-card" id="zoomDiscoveryBox">
               <div class="discovery-status" id="zoomDiscoveryStatus">
-                🔎 დააჭირე სურათს და მიაღწიე <strong>8×</strong> გადიდებას პიქსელების ბადის სანახავად!
+                🎯 <strong>მისია:</strong> გაადიდე სურათი <strong>8×</strong>-მდე მე-2 ტურის გასახსნელად!
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Level 1 Navigation Footer -->
+        <div class="level-footer" id="level1Footer">
+          <div class="mission-pill" id="level1MissionPill">🔒 მისია: გაადიდე სურათი 8×-მდე</div>
+          <button type="button" class="btn btn-primary btn-lg next-level-btn" id="toLevel2Btn" disabled>
+            გადადი მე-2 ტურზე ➡️
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- PART 2: RGB Experiment -->
-    <section id="part-2" class="lesson-section section-alt">
+    <!-- LEVEL 2: RGB Experiment -->
+    <section id="part-2" class="lesson-section section-alt level-stage" data-level-section="2" hidden>
       <div class="container">
         <div class="section-header">
-          <span class="part-badge badge-purple">ნაწილი 2</span>
+          <span class="part-badge badge-purple">ტური 2 • დონე 2</span>
           <h2 class="section-title">RGB-ის ექსპერიმენტი 🎨</h2>
           <p class="section-lead">
-            ეკრანის თითოეულ პიქსელში სამი პატარა ნათურა ანათებს: <strong>წითელი (R)</strong>, <strong>მწვანე (G)</strong> და <strong>ლურჯი (B)</strong>. გადააადგილე სლაიდერები 0-დან 255-მდე და შექმენი ნებისმიერი ფერი!
+            ეკრანის თითოეულ პიქსელში სამი პატარა ნათურა ანათებს: <strong>წითელი (R)</strong>, <strong>მწვანე (G)</strong> და <strong>ლურჯი (B)</strong>. შეცვალე სლაიდერები 0-დან 255-მდე და ჩაატარე ფერების ექსპერიმენტი!
           </p>
         </div>
 
@@ -289,18 +334,31 @@
             </div>
 
             <button type="button" class="btn btn-primary btn-full" id="sendRgbToArtistBtn">
-              🖌️ გამოიყენე ეს ფერი სახატავში!
+              🖌️ გამოიყენე ეს ფერი მე-3 ტურში (ხატვაში)!
             </button>
           </div>
+        </div>
+
+        <!-- Level 2 Navigation Footer -->
+        <div class="level-footer">
+          <button type="button" class="btn btn-outline btn-lg prev-level-btn" data-goto-level="1">
+            ⬅️ წინა ტური
+          </button>
+          <div class="mission-pill" id="level2MissionPill">
+            🎯 მისია: შეურიე ფერები (<span id="rgbMissionCount">0</span> / 3 ექსპერიმენტი)
+          </div>
+          <button type="button" class="btn btn-primary btn-lg next-level-btn" id="toLevel3Btn" disabled>
+            გადადი მე-3 ტურზე ➡️
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- PART 3: Pixel Artist (12x12 Grid) -->
-    <section id="part-3" class="lesson-section">
+    <!-- LEVEL 3: Pixel Artist (12x12 Grid) -->
+    <section id="part-3" class="lesson-section level-stage" data-level-section="3" hidden>
       <div class="container">
         <div class="section-header">
-          <span class="part-badge badge-green">ნაწილი 3</span>
+          <span class="part-badge badge-green">ტური 3 • დონე 3</span>
           <h2 class="section-title">პიქსელური მხატვარი 🖌️</h2>
           <p class="section-lead">
             აირჩიე შავ-თეთრი ნახატი ან დახატე თავიდან! აიღე ფერი პალიტრიდან და გააფერადე 12×12 ბადის უჯრები.
@@ -362,14 +420,27 @@
             </p>
           </div>
         </div>
+
+        <!-- Level 3 Navigation Footer -->
+        <div class="level-footer">
+          <button type="button" class="btn btn-outline btn-lg prev-level-btn" data-goto-level="2">
+            ⬅️ წინა ტური
+          </button>
+          <div class="mission-pill" id="level3MissionPill">
+            🎯 მისია: გააფერადე მინიმუმ 5 უჯრა (<span id="paintMissionCount">0</span> / 5)
+          </div>
+          <button type="button" class="btn btn-primary btn-lg next-level-btn" id="toLevel4Btn" disabled>
+            გადადი ფინალურ ტურზე 🏆
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- PART 4: Knowledge Check Quiz -->
-    <section id="part-4" class="lesson-section section-alt">
+    <!-- LEVEL 4: Knowledge Check Quiz -->
+    <section id="part-4" class="lesson-section section-alt level-stage" data-level-section="4" hidden>
       <div class="container">
         <div class="section-header">
-          <span class="part-badge badge-orange">ნაწილი 4</span>
+          <span class="part-badge badge-orange">ტური 4 • ფინალური დონე</span>
           <h2 class="section-title">ცოდნის შემოწმება 🏆</h2>
           <p class="section-lead">
             უპასუხე 5 სახალისო შეკითხვას, დააგროვე ქულები და მოიპოვე <strong>„პიქსელების ოსტატის“</strong> წოდება!
@@ -412,7 +483,7 @@
               <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
               <div class="trophy-badge">👑</div>
               <div class="master-ribbon">პიქსელების ოსტატი</div>
-              <h3 class="result-title">გილოცავ! შენ წარმატებით დაასრულე გაკვეთილი!</h3>
+              <h3 class="result-title">გილოცავ! შენ ოთხივე ტური წარმატებით გაიარე!</h3>
               <p class="result-subtitle" id="resultMessage"></p>
 
               <div class="certificate-box">
@@ -425,14 +496,24 @@
 
               <div class="result-actions">
                 <button type="button" class="btn btn-primary btn-lg" id="restartQuizBtn">
-                  🔁 თავიდან თამაში
+                  🔁 ქვიზის თავიდან გავლა
                 </button>
-                <a href="#part-3" class="btn btn-outline btn-lg">
-                  🖌️ დავბრუნდეთ ხატვაზე
-                </a>
+                <button type="button" class="btn btn-soft btn-lg" id="backToArtistBtn">
+                  🖌️ დაბრუნება ხატვაზე (ტური 3)
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" id="restartTourBtn">
+                  🚀 ტურების თავიდან დაწყება
+                </button>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="level-footer">
+          <button type="button" class="btn btn-outline btn-lg prev-level-btn" data-goto-level="3">
+            ⬅️ წინა ტური (ხატვა)
+          </button>
+          <div class="mission-pill" id="level4MissionPill">🏆 ფინალური ტური: უპასუხე 5 შეკითხვას</div>
         </div>
       </div>
     </section>
@@ -441,7 +522,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>✨ შექმნილია მე-4 კლასის მოსწავლეებისთვის — „მოგზაურობა პიქსელების სამყაროში“</p>
-      <p class="footer-sub">ისწავლე თამაშით: პიქსელი • RGB ფერები • 12×12 ხატვა</p>
+      <p class="footer-sub">ისწავლე თამაშით: ტური 1 (პიქსელი) • ტური 2 (RGB) • ტური 3 (ხატვა) • ტური 4 (ფინალი)</p>
     </div>
   </footer>
 

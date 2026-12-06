@@ -141,6 +141,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  font-family: inherit;
   text-decoration: none;
   color: var(--text-muted);
   background: #f1f5ff;
@@ -150,15 +151,30 @@ body {
   font-size: 0.9rem;
   font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
   transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
-.nav-pill:hover,
+.nav-pill:hover:not(.locked),
 .nav-pill.active {
   background: #e0ebff;
   color: var(--blue-dark);
   border-color: #93c5fd;
   transform: translateY(-1px);
+}
+
+.nav-pill.completed .pill-num {
+  background: var(--green);
+}
+
+.nav-pill.locked {
+  opacity: 0.58;
+  cursor: not-allowed;
+  background: #f1f5f9;
+}
+
+.nav-pill.locked .pill-num {
+  background: #94a3b8;
 }
 
 .pill-num {
@@ -1471,6 +1487,162 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Level Map & Stage Transitions */
+.progress-mini-dots .dot.current {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.35);
+}
+
+.level-map {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.level-node {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: inherit;
+  text-align: left;
+  background: #f8fafc;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.level-node:hover:not(.locked) {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.level-node.active {
+  background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+  border-color: var(--blue);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.18);
+}
+
+.level-node.completed {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+.level-node.completed.active {
+  border-color: var(--green-dark);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22);
+}
+
+.level-node.locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+  background: #f1f5f9;
+}
+
+.node-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.node-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.node-tag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.node-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.level-connector {
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  flex-shrink: 0;
+  transition: background 0.25s ease;
+}
+
+.level-connector.unlocked {
+  background: linear-gradient(90deg, var(--green), var(--blue));
+}
+
+.level-stage[hidden] {
+  display: none;
+}
+
+.level-stage.active-level {
+  animation: levelFadeIn 0.35s ease;
+}
+
+@keyframes levelFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.level-footer {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mission-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fefce8;
+  border: 2px solid #fde047;
+  color: #854d0e;
+  font-weight: 800;
+  font-size: 0.96rem;
+  padding: 9px 16px;
+  border-radius: 999px;
+}
+
+.mission-pill.done {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
 /* Footer */
 .site-footer {
   background: #1e2440;
@@ -1511,6 +1683,17 @@ body {
     order: 3;
     width: 100%;
     padding-bottom: 4px;
+  }
+
+  .level-map {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .level-connector {
+    display: none;
   }
 }
 
@@ -1555,5 +1738,15 @@ body {
 
   .quiz-card {
     padding: 20px;
+  }
+
+  .level-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .mission-pill {
+    justify-content: center;
   }
 }
