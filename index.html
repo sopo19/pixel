@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>მოგზაურობა პიქსელების სამყაროში — მე-4 კლასის სასწავლო თამაში</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative floating pixel background -->
+  <div class="bg-pixels" aria-hidden="true">
+    <span class="bg-px bg-px-1"></span>
+    <span class="bg-px bg-px-2"></span>
+    <span class="bg-px bg-px-3"></span>
+    <span class="bg-px bg-px-4"></span>
+    <span class="bg-px bg-px-5"></span>
+    <span class="bg-px bg-px-6"></span>
+  </div>
+
+  <!-- Top Navigation & Sound Toggle -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="მთავარი გვერდი">
+        <span class="brand-logo" aria-hidden="true">
+          <span class="mini-px r"></span>
+          <span class="mini-px g"></span>
+          <span class="mini-px b"></span>
+          <span class="mini-px y"></span>
+        </span>
+        <span class="brand-text">მოგზაურობა პიქსელების სამყაროში</span>
+      </a>
+
+      <nav class="main-nav" aria-label="სასწავლო ნაწილები">
+        <a href="#part-1" class="nav-pill" data-section="part-1">
+          <span class="pill-num">1</span>
+          <span>რა არის პიქსელი?</span>
+        </a>
+        <a href="#part-2" class="nav-pill" data-section="part-2">
+          <span class="pill-num">2</span>
+          <span>RGB ექსპერიმენტი</span>
+        </a>
+        <a href="#part-3" class="nav-pill" data-section="part-3">
+          <span class="pill-num">3</span>
+          <span>პიქსელური მხატვარი</span>
+        </a>
+        <a href="#part-4" class="nav-pill" data-section="part-4">
+          <span class="pill-num">4</span>
+          <span>ცოდნის შემოწმება</span>
+        </a>
+      </nav>
+
+      <button type="button" id="soundToggle" class="sound-btn" aria-pressed="true" title="ხმის ჩართვა ან გამორთვა">
+        <span class="sound-icon" id="soundIcon" aria-hidden="true">🔊</span>
+        <span class="sound-label" id="soundLabel">ხმა ჩართულია</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="grade-badge">✨ მე-4 კლასი • ინტერაქტიული გაკვეთილი</div>
+          <h1 class="hero-title">
+            მოგზაურობა <span class="gradient-text">პიქსელების</span> სამყაროში
+          </h1>
+          <p class="hero-subtitle">
+            გაინტერესებს, როგორ ხატავს კომპიუტერი ფერად სურათებს? ითამაშე, ჩაატარე ფერების ექსპერიმენტები, დახატე შენი ნამუშევარი და გახდი <strong>„პიქსელების ოსტატი“</strong>!
+          </p>
+          <div class="hero-actions">
+            <a href="#part-1" class="btn btn-primary btn-lg" id="startAdventureBtn">
+              🚀 დავიწყოთ მოგზაურობა
+            </a>
+            <div class="progress-mini" aria-live="polite">
+              <span class="progress-mini-label">შენი პროგრესი:</span>
+              <span class="progress-mini-dots" id="heroProgressDots">
+                <span class="dot" data-step="1" title="ნაწილი 1">1</span>
+                <span class="dot" data-step="2" title="ნაწილი 2">2</span>
+                <span class="dot" data-step="3" title="ნაწილი 3">3</span>
+                <span class="dot" data-step="4" title="ნაწილი 4">4</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-pixel-card">
+            <div class="hero-mosaic" id="heroMosaic"></div>
+            <div class="hero-card-caption">
+              <span class="rgb-dot r"></span>
+              <span class="rgb-dot g"></span>
+              <span class="rgb-dot b"></span>
+              <span>ფერადი კვადრატების ჯადოქრობა</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1: What is a Pixel? -->
+    <section id="part-1" class="lesson-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="part-badge badge-blue">ნაწილი 1</span>
+          <h2 class="section-title">რა არის პიქსელი? 🔍</h2>
+          <p class="section-lead">
+            დააჭირე სურათს რამდენჯერმე, გაადიდე იგი და აღმოაჩინე პატარა ფერადი კვადრატები!
+          </p>
+        </div>
+
+        <div class="part1-grid">
+          <!-- Interactive Zoom Stage -->
+          <div class="card zoom-stage-card">
+            <div class="picture-switcher" role="group" aria-label="აირჩიე სურათი">
+              <span class="switcher-label">აირჩიე სურათი:</span>
+              <button type="button" class="chip-btn active" data-art="robot">🤖 რობოტი</button>
+              <button type="button" class="chip-btn" data-art="rocket">🚀 რაკეტა</button>
+              <button type="button" class="chip-btn" data-art="heart">🌈 გული</button>
+            </div>
+
+            <div class="zoom-viewport-wrap">
+              <div class="zoom-viewport" id="zoomViewport" tabindex="0" role="button" aria-label="დააჭირე სურათის გასადიდებლად">
+                <canvas id="zoomCanvas" width="384" height="384"></canvas>
+                <div class="zoom-hint-pill" id="zoomHintPill">👆 დააჭირე გასადიდებლად!</div>
+              </div>
+            </div>
+
+            <div class="zoom-controls">
+              <button type="button" class="btn btn-soft" id="zoomOutBtn" disabled>➖ დაპატარავება</button>
+              <div class="zoom-meter">
+                <span>გადიდება:</span>
+                <strong id="zoomLevelText">1×</strong>
+              </div>
+              <button type="button" class="btn btn-primary" id="zoomInBtn">➕ გადიდება</button>
+              <button type="button" class="btn btn-outline" id="zoomResetBtn">↺ თავიდან</button>
+            </div>
+
+            <div class="pixel-inspector" id="pixelInspector">
+              <span class="inspector-swatch" id="inspectorSwatch"></span>
+              <span class="inspector-text" id="inspectorText">
+                გაადიდე სურათი და შეეხე ნებისმიერ პიქსელს მისი ფერის სანახავად!
+              </span>
+            </div>
+          </div>
+
+          <!-- Explanation Card -->
+          <div class="part1-info-col">
+            <div class="card definition-card">
+              <div class="def-icon">💡</div>
+              <h3>მთავარი წესი</h3>
+              <p class="definition-text">
+                <strong>პიქსელი</strong> ციფრული გამოსახულების უმცირესი ელემენტია. ბევრი სხვადასხვა ფერის პიქსელი ერთად ქმნის გამოსახულებას.
+              </p>
+              <ul class="fun-facts">
+                <li>
+                  <span class="fact-emoji">🧩</span>
+                  <span>პიქსელი ჰგავს ფერადი მოზაიკის ან კუბიკების პატარა ნაწილს.</span>
+                </li>
+                <li>
+                  <span class="fact-emoji">📱</span>
+                  <span>ტელეფონისა და კომპიუტერის ეკრანზე მილიონობით ასეთი პაწაწინა კვადრატია!</span>
+                </li>
+                <li>
+                  <span class="fact-emoji">👀</span>
+                  <span>შორიდან თვალი მათ ვერ არჩევს და ერთიან ლამაზ სურათს ხედავს.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card mini-challenge-card" id="zoomDiscoveryBox">
+              <div class="discovery-status" id="zoomDiscoveryStatus">
+                🔎 დააჭირე სურათს და მიაღწიე <strong>8×</strong> გადიდებას პიქსელების ბადის სანახავად!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: RGB Experiment -->
+    <section id="part-2" class="lesson-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="part-badge badge-purple">ნაწილი 2</span>
+          <h2 class="section-title">RGB-ის ექსპერიმენტი 🎨</h2>
+          <p class="section-lead">
+            ეკრანის თითოეულ პიქსელში სამი პატარა ნათურა ანათებს: <strong>წითელი (R)</strong>, <strong>მწვანე (G)</strong> და <strong>ლურჯი (B)</strong>. გადააადგილე სლაიდერები 0-დან 255-მდე და შექმენი ნებისმიერი ფერი!
+          </p>
+        </div>
+
+        <div class="part2-grid">
+          <!-- Sliders & Presets -->
+          <div class="card rgb-controls-card">
+            <div class="slider-group slider-r">
+              <div class="slider-top">
+                <label for="sliderR" class="slider-label">
+                  <span class="channel-badge r">R</span>
+                  <span>წითელი (Red)</span>
+                </label>
+                <div class="value-control">
+                  <button type="button" class="step-btn" data-channel="r" data-delta="-10" aria-label="წითელი მინუს 10">-10</button>
+                  <output id="outputR" class="channel-val">255</output>
+                  <button type="button" class="step-btn" data-channel="r" data-delta="10" aria-label="წითელი პლუს 10">+10</button>
+                </div>
+              </div>
+              <input type="range" id="sliderR" min="0" max="255" value="255" class="rgb-range range-r" />
+              <div class="range-scale"><span>0 (გამორთული)</span><span>255 (მაქსიმუმი)</span></div>
+            </div>
+
+            <div class="slider-group slider-g">
+              <div class="slider-top">
+                <label for="sliderG" class="slider-label">
+                  <span class="channel-badge g">G</span>
+                  <span>მწვანე (Green)</span>
+                </label>
+                <div class="value-control">
+                  <button type="button" class="step-btn" data-channel="g" data-delta="-10" aria-label="მწვანე მინუს 10">-10</button>
+                  <output id="outputG" class="channel-val">105</output>
+                  <button type="button" class="step-btn" data-channel="g" data-delta="10" aria-label="მწვანე პლუს 10">+10</button>
+                </div>
+              </div>
+              <input type="range" id="sliderG" min="0" max="255" value="105" class="rgb-range range-g" />
+              <div class="range-scale"><span>0 (გამორთული)</span><span>255 (მაქსიმუმი)</span></div>
+            </div>
+
+            <div class="slider-group slider-b">
+              <div class="slider-top">
+                <label for="sliderB" class="slider-label">
+                  <span class="channel-badge b">B</span>
+                  <span>ლურჯი (Blue)</span>
+                </label>
+                <div class="value-control">
+                  <button type="button" class="step-btn" data-channel="b" data-delta="-10" aria-label="ლურჯი მინუს 10">-10</button>
+                  <output id="outputB" class="channel-val">180</output>
+                  <button type="button" class="step-btn" data-channel="b" data-delta="10" aria-label="ლურჯი პლუს 10">+10</button>
+                </div>
+              </div>
+              <input type="range" id="sliderB" min="0" max="255" value="180" class="rgb-range range-b" />
+              <div class="range-scale"><span>0 (გამორთული)</span><span>255 (მაქსიმუმი)</span></div>
+            </div>
+
+            <div class="rgb-presets">
+              <span class="presets-title">სცადე საინტერესო კომბინაციები:</span>
+              <div class="preset-buttons">
+                <button type="button" class="preset-chip" data-rgb="255,255,0">💛 ყვითელი (R+G)</button>
+                <button type="button" class="preset-chip" data-rgb="0,255,255">🩵 ცისფერი (G+B)</button>
+                <button type="button" class="preset-chip" data-rgb="255,0,255">💜 იისფერი (R+B)</button>
+                <button type="button" class="preset-chip" data-rgb="255,255,255">🤍 თეთრი (ყველა 255)</button>
+                <button type="button" class="preset-chip" data-rgb="0,0,0">🖤 შავი (ყველა 0)</button>
+                <button type="button" class="preset-chip" id="randomRgbBtn">🎲 შემთხვევითი ფერი</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Pixel Result & Subpixels -->
+          <div class="card rgb-preview-card">
+            <div class="preview-header">
+              <h3>მიღებული პიქსელის ფერი</h3>
+              <span class="color-name-pill" id="rgbColorName">ვარდისფერი</span>
+            </div>
+
+            <div class="pixel-showcase">
+              <div class="giant-pixel" id="giantPixel">
+                <div class="giant-pixel-shine"></div>
+              </div>
+
+              <div class="subpixel-box" aria-label="პიქსელის შიგნითა 3 ნათურა">
+                <div class="subpixel-title">🔍 პიქსელის შიგნით</div>
+                <div class="subpixel-bars">
+                  <div class="subpixel-lamp" id="lampR"><span>R</span></div>
+                  <div class="subpixel-lamp" id="lampG"><span>G</span></div>
+                  <div class="subpixel-lamp" id="lampB"><span>B</span></div>
+                </div>
+                <div class="subpixel-note">სამი სინათლე ერთად!</div>
+              </div>
+            </div>
+
+            <div class="rgb-code-display">
+              <div class="rgb-formula" id="rgbFormula">RGB(255, 105, 180)</div>
+              <div class="rgb-badges">
+                <span class="rgb-pill r">R: <strong id="badgeR">255</strong></span>
+                <span class="rgb-pill g">G: <strong id="badgeG">105</strong></span>
+                <span class="rgb-pill b">B: <strong id="badgeB">180</strong></span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="sendRgbToArtistBtn">
+              🖌️ გამოიყენე ეს ფერი სახატავში!
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3: Pixel Artist (12x12 Grid) -->
+    <section id="part-3" class="lesson-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="part-badge badge-green">ნაწილი 3</span>
+          <h2 class="section-title">პიქსელური მხატვარი 🖌️</h2>
+          <p class="section-lead">
+            აირჩიე შავ-თეთრი ნახატი ან დახატე თავიდან! აიღე ფერი პალიტრიდან და გააფერადე 12×12 ბადის უჯრები.
+          </p>
+        </div>
+
+        <div class="artist-layout">
+          <!-- Tools & Palette -->
+          <div class="card artist-controls-card">
+            <div class="control-block">
+              <h3 class="control-heading">🎨 ფერების პალიტრა</h3>
+              <div class="palette-grid" id="paletteGrid" role="radiogroup" aria-label="ფერების პალიტრა"></div>
+              <div class="selected-color-bar">
+                <span>არჩეული ინსტრუმენტი:</span>
+                <span class="active-swatch" id="activeSwatch"></span>
+                <strong id="activeToolText">ფუნჯი</strong>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3 class="control-heading">🛠️ ხელსაწყოები</h3>
+              <div class="tool-buttons">
+                <button type="button" class="btn btn-tool active" id="brushToolBtn">🖌️ ხატვა</button>
+                <button type="button" class="btn btn-tool" id="eraseToolBtn">🧽 წაშლა</button>
+                <button type="button" class="btn btn-warning" id="clearGridBtn">🧹 გასუფთავება</button>
+                <button type="button" class="btn btn-danger-soft" id="restartGridBtn">🔄 ნახატის თავიდან დაწყება</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3 class="control-heading">🖍️ შავ-თეთრი გასაფერადებლები</h3>
+              <div class="template-buttons">
+                <button type="button" class="chip-btn active" data-template="heart">❤️ გული</button>
+                <button type="button" class="chip-btn" data-template="smile">😊 სმაილი</button>
+                <button type="button" class="chip-btn" data-template="house">🏠 სახლი</button>
+                <button type="button" class="chip-btn" data-template="tree">🌲 ნაძვის ხე</button>
+                <button type="button" class="chip-btn" data-template="blank">⬜ ცარიელი</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-full" id="downloadArtBtn">
+              💾 ჩამოტვირთე ნახატი (PNG)
+            </button>
+          </div>
+
+          <!-- 12x12 Drawing Canvas -->
+          <div class="card artist-canvas-card">
+            <div class="canvas-topbar">
+              <span class="grid-badge">ბადე: 12 × 12 (144 პიქსელი)</span>
+              <span class="painted-counter">გაფერადებულია: <strong id="paintedCount">0</strong> / 144</span>
+            </div>
+
+            <div class="pixel-grid-wrapper">
+              <div class="pixel-grid" id="pixelGrid" role="grid" aria-label="12-ჯერ 12 სახატავი ბადე"></div>
+            </div>
+
+            <p class="artist-tip" id="artistTip">
+              💡 რჩევა: თითით ან მაუსით უჯრებზე გადატარებით შეგიძლია სწრაფად გააფერადო მთელი ხაზი!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 4: Knowledge Check Quiz -->
+    <section id="part-4" class="lesson-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="part-badge badge-orange">ნაწილი 4</span>
+          <h2 class="section-title">ცოდნის შემოწმება 🏆</h2>
+          <p class="section-lead">
+            უპასუხე 5 სახალისო შეკითხვას, დააგროვე ქულები და მოიპოვე <strong>„პიქსელების ოსტატის“</strong> წოდება!
+          </p>
+        </div>
+
+        <div class="quiz-wrapper">
+          <div class="card quiz-card" id="quizCard">
+            <!-- Quiz Status Bar -->
+            <div class="quiz-topbar">
+              <div class="quiz-progress-text" id="quizProgressText">შეკითხვა 1 / 5</div>
+              <div class="quiz-score-pill">⭐ ქულა: <strong id="quizScore">0</strong> / 5</div>
+            </div>
+            <div class="quiz-progress-bar" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+
+            <!-- Active Question View -->
+            <div id="quizQuestionView">
+              <h3 class="quiz-question" id="quizQuestionText"></h3>
+              <div class="quiz-options" id="quizOptions"></div>
+
+              <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div class="feedback-body">
+                  <strong class="feedback-title" id="feedbackTitle"></strong>
+                  <p class="feedback-text" id="feedbackText"></p>
+                </div>
+              </div>
+
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="nextQuestionBtn" hidden>
+                  შემდეგი შეკითხვა ➡️
+                </button>
+              </div>
+            </div>
+
+            <!-- Final Celebration View -->
+            <div id="quizResultView" class="quiz-result" hidden>
+              <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
+              <div class="trophy-badge">👑</div>
+              <div class="master-ribbon">პიქსელების ოსტატი</div>
+              <h3 class="result-title">გილოცავ! შენ წარმატებით დაასრულე გაკვეთილი!</h3>
+              <p class="result-subtitle" id="resultMessage"></p>
+
+              <div class="certificate-box">
+                <div class="cert-label">ოფიციალური წოდება</div>
+                <div class="cert-title">🌟 „პიქსელების ოსტატი“ 🌟</div>
+                <div class="cert-stats">
+                  <span>საბოლოო ქულა: <strong id="finalScoreText">5 / 5</strong></span>
+                </div>
+              </div>
+
+              <div class="result-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="restartQuizBtn">
+                  🔁 თავიდან თამაში
+                </button>
+                <a href="#part-3" class="btn btn-outline btn-lg">
+                  🖌️ დავბრუნდეთ ხატვაზე
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>✨ შექმნილია მე-4 კლასის მოსწავლეებისთვის — „მოგზაურობა პიქსელების სამყაროში“</p>
+      <p class="footer-sub">ისწავლე თამაშით: პიქსელი • RGB ფერები • 12×12 ხატვა</p>
+    </div>
+  </footer>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
