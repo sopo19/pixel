@@ -146,6 +146,34 @@
             </span>
           </button>
         </div>
+
+        <!-- Achievements / Badges Bar -->
+        <div class="badges-strip" id="badgesStrip" aria-label="მიღწევები და მედლები">
+          <div class="badges-header">
+            <span class="badges-heading">🏅 შენი მედლები:</span>
+            <span class="badges-count" id="badgesCountText">0 / 6 გახსნილი</span>
+          </div>
+          <div class="badges-list" id="badgesList">
+            <div class="badge-chip locked" data-badge="detective" title="ტური 1: იპოვე სამიზნე პიქსელი">
+              <span>🔍</span><span>დეტექტივი</span>
+            </div>
+            <div class="badge-chip locked" data-badge="hd" title="ტური 1: შეადარე 8×8 და 16×16 რეზოლუცია">
+              <span>🔬</span><span>HD მკვლევარი</span>
+            </div>
+            <div class="badge-chip locked" data-badge="rgb" title="ტური 2: გამოიცანი სამიზნე ფერი 80%+ სიზუსტით">
+              <span>🎨</span><span>RGB ჯადოქარი</span>
+            </div>
+            <div class="badge-chip locked" data-badge="artist" title="ტური 3: გამოიყენე ქილა, პიპეტი ან სარკე">
+              <span>🪞</span><span>სუპერ მხატვარი</span>
+            </div>
+            <div class="badge-chip locked" data-badge="master" title="ტური 4: დაასრულე ფინალური ქვიზი">
+              <span>🏆</span><span>პიქსელების ოსტატი</span>
+            </div>
+            <div class="badge-chip locked" data-badge="perfect" title="ტური 4: უპასუხე 5-ივე შეკითხვას სწორად">
+              <span>🌟</span><span>იდეალური 5/5</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -156,7 +184,7 @@
           <span class="part-badge badge-blue">ტური 1 • დონე 1</span>
           <h2 class="section-title">რა არის პიქსელი? 🔍</h2>
           <p class="section-lead">
-            დააჭირე სურათს რამდენჯერმე, გაადიდე იგი <strong>8×</strong>-მდე და აღმოაჩინე პატარა ფერადი კვადრატები!
+            გაადიდე სურათი, შეადარე <strong>8×8</strong> და <strong>16×16</strong> ბადეები და შეასრულე <strong>„პიქსელების დეტექტივის“</strong> მისია!
           </p>
         </div>
 
@@ -164,10 +192,19 @@
           <!-- Interactive Zoom Stage -->
           <div class="card zoom-stage-card">
             <div class="picture-switcher" role="group" aria-label="აირჩიე სურათი">
-              <span class="switcher-label">აირჩიე სურათი:</span>
+              <span class="switcher-label">სურათი:</span>
               <button type="button" class="chip-btn active" data-art="robot">🤖 რობოტი</button>
               <button type="button" class="chip-btn" data-art="rocket">🚀 რაკეტა</button>
               <button type="button" class="chip-btn" data-art="heart">🌈 გული</button>
+            </div>
+
+            <div class="resolution-switcher" role="group" aria-label="ბადის რეზოლუცია">
+              <span class="switcher-label">ხარისხი (ბადე):</span>
+              <button type="button" class="chip-btn" id="res8Btn" data-res="8">8×8 (64 პიქსელი)</button>
+              <button type="button" class="chip-btn active" id="res16Btn" data-res="16">16×16 (256 პიქსელი)</button>
+            </div>
+            <div class="resolution-note" id="resolutionNote">
+              ✨ 16×16 ბადეში უფრო მეტი პიქსელია, ამიტომ სურათი უფრო მკაფიოა! სცადე 8×8-იც შესადარებლად.
             </div>
 
             <div class="zoom-viewport-wrap">
@@ -195,7 +232,7 @@
             </div>
           </div>
 
-          <!-- Explanation & Mission Card -->
+          <!-- Explanation & Detective Mission Card -->
           <div class="part1-info-col">
             <div class="card definition-card">
               <div class="def-icon">💡</div>
@@ -209,8 +246,8 @@
                   <span>პიქსელი ჰგავს ფერადი მოზაიკის ან კუბიკების პატარა ნაწილს.</span>
                 </li>
                 <li>
-                  <span class="fact-emoji">📱</span>
-                  <span>ტელეფონისა და კომპიუტერის ეკრანზე მილიონობით ასეთი პაწაწინა კვადრატია!</span>
+                  <span class="fact-emoji">🔬</span>
+                  <span>რაც უფრო მეტი პიქსელია ბადეში (მაგ. 16×16), მით უფრო მკაფიოა სურათი!</span>
                 </li>
                 <li>
                   <span class="fact-emoji">👀</span>
@@ -220,8 +257,13 @@
             </div>
 
             <div class="card mini-challenge-card" id="zoomDiscoveryBox">
+              <div class="detective-header">
+                <span>🕵️ პიქსელების დეტექტივი</span>
+                <span class="detective-status-badge" id="detectiveStatusBadge">მიმდინარეობს</span>
+              </div>
               <div class="discovery-status" id="zoomDiscoveryStatus">
-                🎯 <strong>მისია:</strong> გაადიდე სურათი <strong>8×</strong>-მდე მე-2 ტურის გასახსნელად!
+                1) გაადიდე სურათი მინიმუმ <strong>4×</strong>-მდე.<br />
+                2) იპოვე და დააჭირე <strong id="detectiveTargetText">რობოტის ყვითელ თვალს</strong>!
               </div>
             </div>
           </div>
@@ -229,7 +271,7 @@
 
         <!-- Level 1 Navigation Footer -->
         <div class="level-footer" id="level1Footer">
-          <div class="mission-pill" id="level1MissionPill">🔒 მისია: გაადიდე სურათი 8×-მდე</div>
+          <div class="mission-pill" id="level1MissionPill">🕵️ მისია: გაადიდე და იპოვე სამიზნე პიქსელი</div>
           <button type="button" class="btn btn-primary btn-lg next-level-btn" id="toLevel2Btn" disabled>
             გადადი მე-2 ტურზე ➡️
           </button>
@@ -312,8 +354,28 @@
             </div>
           </div>
 
-          <!-- Live Pixel Result & Subpixels -->
+          <!-- Live Pixel Result & Target Match Mission -->
           <div class="card rgb-preview-card">
+            <div class="target-mission-box" id="rgbTargetCard">
+              <div class="target-top">
+                <div>
+                  <span class="target-kicker">🎯 სამიზნე ფერის მისია</span>
+                  <h4 class="target-name">მიიღე: <span id="targetColorName">ნარინჯისფერი</span></h4>
+                </div>
+                <div class="target-swatch-wrap">
+                  <div class="target-swatch" id="targetColorSwatch" title="სამიზნე ფერი"></div>
+                  <button type="button" class="step-btn" id="newTargetColorBtn" title="სხვა სამიზნე ფერი">🎲 სხვა</button>
+                </div>
+              </div>
+              <div class="accuracy-row">
+                <span>სიზუსტე: <strong id="accuracyPercent">0%</strong> (საჭიროა 80%+)</span>
+                <span class="accuracy-badge" id="accuracyBadge">სცადე სლაიდერები</span>
+              </div>
+              <div class="accuracy-bar" aria-hidden="true">
+                <div class="accuracy-fill" id="accuracyFill"></div>
+              </div>
+            </div>
+
             <div class="preview-header">
               <h3>მიღებული პიქსელის ფერი</h3>
               <span class="color-name-pill" id="rgbColorName">ვარდისფერი</span>
@@ -356,7 +418,7 @@
             ⬅️ წინა ტური
           </button>
           <div class="mission-pill" id="level2MissionPill">
-            🎯 მისია: შეურიე ფერები (<span id="rgbMissionCount">0</span> / 3 ექსპერიმენტი)
+            🎯 მისია: მიიღე სამიზნე ფერი 80%+ სიზუსტით
           </div>
           <button type="button" class="btn btn-primary btn-lg next-level-btn" id="toLevel3Btn" disabled>
             გადადი მე-3 ტურზე ➡️
@@ -393,7 +455,11 @@
               <h3 class="control-heading">🛠️ ხელსაწყოები</h3>
               <div class="tool-buttons">
                 <button type="button" class="btn btn-tool active" id="brushToolBtn">🖌️ ხატვა</button>
+                <button type="button" class="btn btn-tool" id="bucketToolBtn">🪣 ჩასხმა</button>
+                <button type="button" class="btn btn-tool" id="eyedropperToolBtn">💉 პიპეტი</button>
                 <button type="button" class="btn btn-tool" id="eraseToolBtn">🧽 წაშლა</button>
+                <button type="button" class="btn btn-soft" id="undoBtn" disabled>↩️ უკან (Undo)</button>
+                <button type="button" class="btn btn-tool" id="mirrorToolBtn" aria-pressed="false">🪞 სარკე: არა</button>
                 <button type="button" class="btn btn-warning" id="clearGridBtn">🧹 გასუფთავება</button>
                 <button type="button" class="btn btn-danger-soft" id="restartGridBtn">🔄 ნახატის თავიდან დაწყება</button>
               </div>
@@ -515,13 +581,21 @@
                 <div class="cert-corner-px br"></div>
                 <div class="cert-label">სერტიფიკატი • მე-4 კლასი</div>
                 <div class="cert-course">„მოგზაურობა პიქსელების სამყაროში“</div>
-                <div class="cert-recipient-label">გადაეცემა მოსწავლეს:</div>
-                <div class="cert-student-name" id="certStudentName">პატარა მკვლევარი</div>
-                <div class="cert-title">🌟 „პიქსელების ოსტატი“ 🌟</div>
-                <div class="cert-stats">
-                  <span>შედეგი: <strong id="finalScoreText">5 / 5</strong></span>
-                  <span>•</span>
-                  <span>თარიღი: <strong id="certDateText"></strong></span>
+                <div class="cert-body-grid">
+                  <div class="cert-text-col">
+                    <div class="cert-recipient-label">გადაეცემა მოსწავლეს:</div>
+                    <div class="cert-student-name" id="certStudentName">პატარა მკვლევარი</div>
+                    <div class="cert-title">🌟 „პიქსელების ოსტატი“ 🌟</div>
+                    <div class="cert-stats">
+                      <span>შედეგი: <strong id="finalScoreText">5 / 5</strong></span>
+                      <span>•</span>
+                      <span>თარიღი: <strong id="certDateText"></strong></span>
+                    </div>
+                  </div>
+                  <div class="cert-art-col">
+                    <canvas id="certArtCanvas" width="120" height="120" aria-label="შენი პიქსელური ნახატი"></canvas>
+                    <span class="cert-art-caption">🎨 შენი ნახატი</span>
+                  </div>
                 </div>
               </div>
 
@@ -559,6 +633,24 @@
       <p class="footer-sub">ისწავლე თამაშით: ტური 1 (პიქსელი) • ტური 2 (RGB) • ტური 3 (ხატვა) • ტური 4 (ფინალი)</p>
     </div>
   </footer>
+
+  <!-- Floating Pixel Mascot Guide -->
+  <aside class="mascot-widget" id="mascotWidget" aria-live="polite">
+    <div class="mascot-bubble" id="mascotBubble">
+      <button type="button" class="mascot-close" id="mascotCloseBtn" aria-label="გიდის ჩაკეცვა">−</button>
+      <div class="mascot-name">🤖 პიქსი • შენი გიდი</div>
+      <p class="mascot-msg" id="mascotMessage">
+        გამარჯობა! დააჭირე სურათს, გაადიდე და იპოვე სამიზნე პიქსელი!
+      </p>
+    </div>
+    <button type="button" class="mascot-avatar-btn" id="mascotToggleBtn" title="პიქსის რჩევა">
+      <span class="mascot-pixel-face" aria-hidden="true">
+        <span class="mf-eye"></span>
+        <span class="mf-eye"></span>
+        <span class="mf-smile"></span>
+      </span>
+    </button>
+  </aside>
 
   <script src="audio.js"></script>
   <script src="app.js"></script>
