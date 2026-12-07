@@ -71,6 +71,17 @@
           <p class="hero-subtitle">
             გაიარე 4 საინტერესო ტური, შეასრულე მისიები, ჩაატარე ფერების ექსპერიმენტები და მოიპოვე წოდება <strong>„პიქსელების ოსტატი“</strong>!
           </p>
+          <div class="name-entry-card">
+            <label for="heroNameInput" class="name-entry-label">✍️ ჩაწერე შენი სახელი და გვარი (სერტიფიკატისთვის):</label>
+            <input
+              type="text"
+              id="heroNameInput"
+              class="name-input"
+              maxlength="42"
+              placeholder="მაგ: ნინო გელაშვილი"
+              autocomplete="name"
+            />
+          </div>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary btn-lg" id="startAdventureBtn">
               🚀 დავიწყოთ ტური 1
@@ -483,18 +494,41 @@
               <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
               <div class="trophy-badge">👑</div>
               <div class="master-ribbon">პიქსელების ოსტატი</div>
-              <h3 class="result-title">გილოცავ! შენ ოთხივე ტური წარმატებით გაიარე!</h3>
+              <h3 class="result-title" id="resultTitle">გილოცავ! შენ ოთხივე ტური წარმატებით გაიარე!</h3>
               <p class="result-subtitle" id="resultMessage"></p>
 
-              <div class="certificate-box">
-                <div class="cert-label">ოფიციალური წოდება</div>
+              <div class="cert-name-editor">
+                <label for="certNameInput" class="name-entry-label">✍️ სახელი და გვარი სერტიფიკატზე:</label>
+                <input
+                  type="text"
+                  id="certNameInput"
+                  class="name-input"
+                  maxlength="42"
+                  placeholder="ჩაწერე შენი სახელი და გვარი"
+                />
+              </div>
+
+              <div class="certificate-box" id="certificatePreview">
+                <div class="cert-corner-px tl"></div>
+                <div class="cert-corner-px tr"></div>
+                <div class="cert-corner-px bl"></div>
+                <div class="cert-corner-px br"></div>
+                <div class="cert-label">სერტიფიკატი • მე-4 კლასი</div>
+                <div class="cert-course">„მოგზაურობა პიქსელების სამყაროში“</div>
+                <div class="cert-recipient-label">გადაეცემა მოსწავლეს:</div>
+                <div class="cert-student-name" id="certStudentName">პატარა მკვლევარი</div>
                 <div class="cert-title">🌟 „პიქსელების ოსტატი“ 🌟</div>
                 <div class="cert-stats">
-                  <span>საბოლოო ქულა: <strong id="finalScoreText">5 / 5</strong></span>
+                  <span>შედეგი: <strong id="finalScoreText">5 / 5</strong></span>
+                  <span>•</span>
+                  <span>თარიღი: <strong id="certDateText"></strong></span>
                 </div>
               </div>
 
               <div class="result-actions">
+                <button type="button" class="btn btn-cert btn-lg" id="downloadCertBtn">
+                  🏅 სერტიფიკატის აღება (PNG)
+                </button>
                 <button type="button" class="btn btn-primary btn-lg" id="restartQuizBtn">
                   🔁 ქვიზის თავიდან გავლა
                 </button>

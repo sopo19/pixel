@@ -1156,6 +1156,8 @@
       quizQuestionView.hidden = true;
       quizResultView.hidden = false;
       finalScoreText.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      if (certDateText) certDateText.textContent = getFormattedToday();
+      syncStudentName(heroNameInput ? heroNameInput.value : studentName);
       resultMessage.textContent =
         'შენ უკვე იცი, რა არის პიქსელი, როგორ მუშაობს RGB ფერები და როგორ იქმნება ციფრული ნახატები!';
       launchConfetti();
@@ -1165,6 +1167,227 @@
 
   const backToArtistBtn = document.getElementById('backToArtistBtn');
   const restartTourBtn = document.getElementById('restartTourBtn');
+  const heroNameInput = document.getElementById('heroNameInput');
+  const certNameInput = document.getElementById('certNameInput');
+  const certStudentName = document.getElementById('certStudentName');
+  const certDateText = document.getElementById('certDateText');
+  const resultTitle = document.getElementById('resultTitle');
+  const downloadCertBtn = document.getElementById('downloadCertBtn');
+
+  const NAME_STORAGE_KEY = 'pixel_world_student_name';
+  let studentName = '';
+  try {
+    studentName = localStorage.getItem(NAME_STORAGE_KEY) || '';
+  } catch (_) {
+    studentName = '';
+  }
+
+  function getFormattedToday() {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+    return `${dd}.${mm}.${yyyy}`;
+  }
+
+  function syncStudentName(rawValue, sourceEl = null) {
+    studentName = rawValue.trim();
+    try {
+      localStorage.setItem(NAME_STORAGE_KEY, rawValue);
+    } catch (_) {}
+
+    if (heroNameInput && sourceEl !== heroNameInput) {
+      heroNameInput.value = rawValue;
+    }
+    if (certNameInput && sourceEl !== certNameInput) {
+      certNameInput.value = rawValue;
+    }
+
+    const displayName = studentName || 'პატარა მკვლევარი';
+    if (certStudentName) certStudentName.textContent = displayName;
+    if (resultTitle) {
+      resultTitle.textContent = studentName
+        ? `გილოცავ, ${studentName}! შენ ოთხივე ტური წარმატებით გაიარე!`
+        : 'გილოცავ! შენ ოთხივე ტური წარმატებით გაიარე!';
+    }
+  }
+
+  if (heroNameInput) {
+    heroNameInput.addEventListener('input', (e) => {
+      syncStudentName(e.target.value, heroNameInput);
+    });
+  }
+
+  if (certNameInput) {
+    certNameInput.addEventListener('input', (e) => {
+      syncStudentName(e.target.value, certNameInput);
+    });
+  }
+
+  if (certDateText) {
+    certDateText.textContent = getFormattedToday();
+  }
+  syncStudentName(studentName);
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawPixelTrophy(ctx, startX, startY, px) {
+    const trophy = [
+      '..YYYYYYYY..',
+      '.YYYYYYYYYY.',
+      'YY.YYYYYY.YY',
+      'YY.YYYYYY.YY',
+      '.YYYYYYYYYY.',
+      '...YYYYYY...',
+      '....YYYY....',
+      '.....YY.....',
+      '.....YY.....',
+      '...OOOOOO...',
+      '..OOOOOOOO..',
+    ];
+    trophy.forEach((row, r) => {
+      for (let c = 0; c < row.length; c++) {
+        if (row[c] === '.') continue;
+        ctx.fillStyle = row[c] === 'Y' ? '#f59e0b' : '#b45309';
+        ctx.fillRect(startX + c * px, startY + r * px, px - 1, px - 1);
+      }
+    });
+  }
+
+  function downloadCertificatePng() {
+    if (!studentName) {
+      window.PixelAudio.hint();
+      showToast('✍️ გთხოვ, ჩაწერე შენი სახელი და გვარი სერტიფიკატის ასაღებად!');
+      if (certNameInput) certNameInput.focus();
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 850;
+    const ctx = canvas.getContext('2d');
+
+    // Warm diploma background
+    const bgGrad = ctx.createLinearGradient(0, 0, 1200, 850);
+    bgGrad.addColorStop(0, '#fffef7');
+    bgGrad.addColorStop(0.55, '#fef3c7');
+    bgGrad.addColorStop(1, '#ffedd5');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1200, 850);
+
+    // Outer solid border & inner dashed border
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 14;
+    drawRoundedRect(ctx, 28, 28, 1144, 794, 34);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.setLineDash([16, 12]);
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 4;
+    drawRoundedRect(ctx, 54, 54, 1092, 742, 24);
+    ctx.stroke();
+    ctx.restore();
+
+    // Decorative RGB pixel clusters in all 4 corners
+    const cornerColors = ['#ef4444', '#22c55e', '#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b'];
+    const corners = [
+      [82, 82],
+      [1054, 82],
+      [82, 704],
+      [1054, 704],
+    ];
+    corners.forEach(([cx, cy], idx) => {
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          ctx.fillStyle = cornerColors[(idx + r * 2 + c) % cornerColors.length];
+          ctx.fillRect(cx + c * 32, cy + r * 32, 26, 26);
+        }
+      }
+    });
+
+    // Pixel trophy at top center
+    drawPixelTrophy(ctx, 546, 94, 9);
+
+    ctx.textAlign = 'center';
+
+    // Top badge
+    ctx.fillStyle = '#b45309';
+    ctx.font = '700 24px "Noto Sans Georgian", sans-serif';
+    ctx.fillText('მე-4 კლასი • მოგზაურობა პიქსელების სამყაროში', 600, 232);
+
+    // Main Certificate heading
+    ctx.fillStyle = '#1e2440';
+    ctx.font = '800 58px "Noto Sans Georgian", sans-serif';
+    ctx.fillText('სერტიფიკატი', 600, 305);
+
+    ctx.fillStyle = '#78350f';
+    ctx.font = '600 26px "Noto Sans Georgian", sans-serif';
+    ctx.fillText('გადაეცემა მოსწავლეს', 600, 366);
+
+    // Student Name
+    ctx.fillStyle = '#1d4ed8';
+    ctx.font = '800 50px "Noto Sans Georgian", sans-serif';
+    ctx.fillText(studentName, 600, 442, 940);
+
+    // Name underline
+    ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(260, 466);
+    ctx.lineTo(940, 466);
+    ctx.stroke();
+
+    // Achievement text
+    ctx.fillStyle = '#334155';
+    ctx.font = '600 25px "Noto Sans Georgian", sans-serif';
+    ctx.fillText('ოთხივე სასწავლო ტურის წარმატებით გავლისთვის და ენიჭება წოდება:', 600, 522);
+
+    // Ribbon pill for Master Title
+    const pillGrad = ctx.createLinearGradient(340, 554, 860, 626);
+    pillGrad.addColorStop(0, '#f59e0b');
+    pillGrad.addColorStop(1, '#ec4899');
+    ctx.fillStyle = pillGrad;
+    drawRoundedRect(ctx, 330, 554, 540, 74, 37);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 34px "Noto Sans Georgian", sans-serif';
+    ctx.fillText('★ პიქსელების ოსტატი ★', 600, 603);
+
+    // Footer info: Score & Date
+    const dateStr = getFormattedToday();
+    ctx.fillStyle = '#78350f';
+    ctx.font = '700 24px "Noto Sans Georgian", sans-serif';
+    ctx.fillText(`ქულა: ${score} / ${QUIZ_QUESTIONS.length}     •     თარიღი: ${dateStr}`, 600, 704);
+
+    ctx.fillStyle = '#92400e';
+    ctx.font = '600 20px "Noto Sans Georgian", sans-serif';
+    ctx.fillText('პიქსელი • RGB ფერები • 12×12 პიქსელური ხატვა', 600, 748);
+
+    const link = document.createElement('a');
+    link.download = 'pixel-ostatis-sertifikati.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    window.PixelAudio.fanfare();
+    showToast('🏅 სერტიფიკატი ჩამოიტვირთა!');
+  }
+
+  if (downloadCertBtn) {
+    downloadCertBtn.addEventListener('click', downloadCertificatePng);
+  }
 
   restartQuizBtn.addEventListener('click', () => {
     currentQIndex = 0;
